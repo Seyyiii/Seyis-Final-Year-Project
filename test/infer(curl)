@@ -1,0 +1,14 @@
+# example JSON (adjust field names to your feature schema)
+curl -X POST http://localhost:5000/infer \
+ -H "Content-Type: application/json" \
+ -d '{
+   "src_ip":"10.0.0.1",
+   "dst_ip":"10.0.0.2",
+   "src_port":12345,
+   "dst_port":80,
+   "protocol":"TCP",
+   "pkt_count":10,
+   "byte_count":1200,
+   "duration":2.1,
+   "avg_pkt_size":120.0
+ }'

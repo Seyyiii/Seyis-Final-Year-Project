@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Network Intrusion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI-Based Network Intrusion Detection System</h1>
+
+        <p>
+            This system uses Machine Learning to detect malicious
+            threats in network traffic and improve cybersecurity.
+        </p>
+
+        <form action="/detect" method="post">
+            <button type="submit">Run Threat Detection</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2>Prediction Result</h2>
+            <p><strong>Status:</strong> {{ result }}</p>
+            <p><strong>Attack Type:</strong> {{ attack_type }}</p>
+            <p><strong>System Accuracy:</strong> {{ accuracy }}</p>
+        </div>
+        {% endif %}
+
+        <div class="stats">
+            <h3>System Statistics</h3>
+            <p>Total Records Scanned: {{ total }}</p>
+            <p>Threats Detected: {{ threats }}</p>
+            <p>Safe Traffic: {{ safe }}</p>
+        </div>
+
+
+        <footer>
+            <p>Developed by: Seyi Ukwenya</p>
+            <p>Final Year Project | Information Technology Department</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<template>
+  <div>
+    <h1>AI Intrusion Detection</h1>
+    <input type="file" @change="uploadFile">
+    <p>{{ result }}</p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      result: ''
+    }
+  },
+  methods: {
+    async uploadFile(event) {
+      const file = event.target.files[0];
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      this.result = data.prediction;
+    }
+  }
+}
+</script>

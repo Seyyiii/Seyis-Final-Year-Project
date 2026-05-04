@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #5ca5ee;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: 40px auto;
+    background: rgb(247, 71, 238);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(134, 127, 127, 0.753);
+    text-align: center;
+}
+
+h1 {
+    color: #1f3c88;
+}
+
+p {
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #8ec5f5;
+}
+
+.stats {
+    margin-top: 30px;
+    text-align: left;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: rgb(173, 155, 155);
+}

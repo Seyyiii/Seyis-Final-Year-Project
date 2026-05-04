@@ -1,0 +1,4 @@
+duration,pkt_count,byte_count,avg_pkt_size,pkt_rate,iat_mean,iat_std,flags_syn,flags_ack,flags_fin,flags_rst,flags_psh,bytes_per_sec,fwd_pkt_count,bwd_pkt_count
+10,50,2000,40,5,0.1,0.05,1,1,0,0,1,200,25,25
+5,30,1000,33,6,0.2,0.1,0,1,0,0,0,150,15,15
+8,45,1800,35,4,0.15,0.08,1,0,0,0,1,170,20,25

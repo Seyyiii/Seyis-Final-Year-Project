@@ -1,0 +1,19 @@
+FROM python:3.9-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000 8050
+CMD ["python", "serve.py"]
+
+version: '3.8'
+services:
+  api:
+    build: .
+    ports: ["5000:5000"]
+    volumes: ["./models:/app/models", "./data:/app/data"]
+  dashboard:
+    build: .
+    command: python dashboard/app.py
+    ports: ["8050:8050"]
+    depends_on: [api]

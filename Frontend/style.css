@@ -1,0 +1,44 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: rgba(115, 188, 248, 0.788);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.upload-box, .result-box {
+    background: #1e293b;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background: #38bdf8;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0284c7;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+}

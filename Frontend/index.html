@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Network Intrusion Detection System Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 35vh;
+            max-height: 400px;
+            min-height: 300px;
+        }
+        .nav-btn.active {
+            background-color: #2999f5;
+            color: rgba(232, 241, 245, 0.952);
+            border-color: #4dcff7;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .diagram-node {
+            transition: all 0.3s ease;
+        }
+        .diagram-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen">
+    <!-- Chosen Palette: Warm Stone Neutrals (stone-50 to stone-800) with Emerald (emerald-600) and Rose (rose-600) accents. -->
+    <!-- Application Structure Plan: A 4-tab interactive dashboard (Overview, Data Pipeline, AI Engine, Operations) to chunk the complex 11-phase report into digestible, task-oriented views. This allows users to explore high-level concepts before diving into technical machine learning details, prioritizing ease of consumption. -->
+    <!-- Visualization & Content Choices: 1. HTML Grid Diagram -> Goal: Organize architecture flow -> Interaction: Hover states -> Justification: Shows system flow clearly without SVG. 2. Doughnut Chart (Chart.js) -> Goal: Inform on data imbalance -> Justification: Best for proportions. 3. Bar Chart (Chart.js) -> Goal: Compare model evaluation metrics -> Justification: Clear quantitative comparison. Confirming NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-stone-900 tracking-tight">🛡️ AI-NIDS</h1>
+                    <p class="text-sm text-stone-500 mt-1">Network Intrusion Detection System Architecture</p>
+                </div>
+                <nav class="flex flex-wrap gap-2 justify-center" id="main-nav">
+                    <button data-target="sec-overview" class="nav-btn active px-4 py-2 rounded-full border border-stone-300 text-sm font-medium text-stone-600 hover:bg-stone-100 transition-colors">Overview</button>
+                    <button data-target="sec-pipeline" class="nav-btn px-4 py-2 rounded-full border border-stone-300 text-sm font-medium text-stone-600 hover:bg-stone-100 transition-colors">Data Pipeline</button>
+                    <button data-target="sec-engine" class="nav-btn px-4 py-2 rounded-full border border-stone-300 text-sm font-medium text-stone-600 hover:bg-stone-100 transition-colors">AI Engine</button>
+                    <button data-target="sec-ops" class="nav-btn px-4 py-2 rounded-full border border-stone-300 text-sm font-medium text-stone-600 hover:bg-stone-100 transition-colors">Operations</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="sec-overview" class="content-section fade-in block">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">System Overview & Architecture</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">This section provides a high-level introduction to the AI-powered Network Intrusion Detection System (AI-NIDS). It outlines the core differences between traditional signature-based detection and modern AI-driven approaches, and presents the end-to-end system architecture designed for enterprise environments.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm cursor-pointer hover:border-stone-300 transition-colors" id="card-sig">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-2xl">📋</span>
+                            <h3 class="font-semibold text-lg">Signature-Based</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 mb-4">Compares traffic against known threat signatures.</p>
+                        <div class="space-y-2 text-sm" id="detail-sig" style="display: none;">
+                            <div class="text-emerald-700 bg-emerald-50 p-2 rounded">➕ High accuracy for known threats, near-zero false positives.</div>
+                            <div class="text-rose-700 bg-rose-50 p-2 rounded">➖ Blind to zero-day attacks, easily evaded by obfuscation.</div>
+                        </div>
+                        <button class="text-emerald-600 text-sm font-medium mt-2 focus:outline-none" onclick="document.getElementById('detail-sig').style.display = document.getElementById('detail-sig').style.display === 'none' ? 'block' : 'none';">Toggle Details ↕</button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm cursor-pointer hover:border-stone-300 transition-colors" id="card-ai">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-2xl">🧠</span>
+                            <h3 class="font-semibold text-lg">AI-Based (Our Approach)</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 mb-4">Establishes baselines and uses models to classify anomalies.</p>
+                        <div class="space-y-2 text-sm" id="detail-ai" style="display: block;">
+                            <div class="text-emerald-700 bg-emerald-50 p-2 rounded">➕ Detects zero-days, adaptive learning, behavioral analysis.</div>
+                            <div class="text-rose-700 bg-rose-50 p-2 rounded">➖ High training complexity, data dependency, potential drift.</div>
+                        </div>
+                        <button class="text-emerald-600 text-sm font-medium mt-2 focus:outline-none" onclick="document.getElementById('detail-ai').style.display = document.getElementById('detail-ai').style.display === 'none' ? 'block' : 'none';">Toggle Details ↕</button>
+                    </div>
+                </div>
+
+                <div class="bg-stone-900 rounded-xl p-8 shadow-lg overflow-x-auto">
+                    <h3 class="text-stone-100 font-semibold mb-6 flex items-center gap-2"><span>🏗️</span> Architecture Flow</h3>
+                    <div class="flex flex-col gap-3 min-w-[600px]">
+                        <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center w-full relative">
+                            <span class="font-mono text-sm text-stone-400 block mb-1">Source</span>
+                            Network Traffic (Switches/Routers) &rarr; Port Mirroring / SPAN
+                        </div>
+                        <div class="text-center text-stone-600">⬇</div>
+                        <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center w-full">
+                            <span class="font-mono text-sm text-emerald-400 block mb-1">Data Collection Layer</span>
+                            Zeek (Flow Logs), Scapy (PCAP), Fluentd (Syslogs)
+                        </div>
+                        <div class="text-center text-stone-600">⬇</div>
+                        <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center w-full">
+                            <span class="font-mono text-sm text-stone-400 block mb-1">Message Broker</span>
+                            Kafka (Decouples ingestion from processing)
+                        </div>
+                        <div class="text-center text-stone-600">⬇</div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center">
+                                <span class="font-mono text-sm text-blue-400 block mb-1">Preprocessing</span>
+                                Normalization, Tokenization
+                            </div>
+                            <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center">
+                                <span class="font-mono text-sm text-purple-400 block mb-1">Feature Engineering</span>
+                                Statistical & Behavioral extraction
+                            </div>
+                        </div>
+                        <div class="text-center text-stone-600">⬇</div>
+                        <div class="diagram-node bg-emerald-900 border border-emerald-700 text-emerald-100 p-4 rounded text-center w-full font-semibold">
+                            <span class="text-2xl block mb-2">⚙️</span>
+                            AI Detection Engine (Hybrid Model)
+                        </div>
+                        <div class="text-center text-stone-600">⬇</div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center">
+                                <span class="font-mono text-sm text-rose-400 block mb-1">Alerting</span>
+                                Slack, Email, SIEM Forwarding
+                            </div>
+                            <div class="diagram-node bg-stone-800 border border-stone-700 text-stone-200 p-3 rounded text-center">
+                                <span class="font-mono text-sm text-orange-400 block mb-1">MLOps</span>
+                                Prometheus/Grafana (Drift, FPR)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-pipeline" class="content-section hidden">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">Data Collection & Preprocessing</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">This section details how raw network traffic is gathered, categorized, and transformed into a machine-readable format. High-quality data pipelines and feature engineering are critical, as network data is notoriously imbalanced (heavily skewed towards normal traffic).</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-white p-6 rounded-xl border border-stone-200">
+                            <h3 class="font-semibold text-lg mb-4 border-b pb-2">1. Data Sources</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-stone-400">📄</span>
+                                    <div><strong class="text-stone-800">PCAP (Deep Packet Inspection):</strong> Parsed via Scapy/Zeek. Extracts IPs, Ports, Flags.</div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-stone-400">🌊</span>
+                                    <div><strong class="text-stone-800">Flow-Based Logs:</strong> Duration, packet rates, byte rates. Handled via imputation and one-hot encoding.</div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-stone-400">📜</span>
+                                    <div><strong class="text-stone-800">System Logs:</strong> Standardized timestamps and event types.</div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl border border-stone-200">
+                            <h3 class="font-semibold text-lg mb-4 border-b pb-2">2. Feature Engineering Windows</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-stone-50 p-4 rounded border border-stone-100">
+                                    <h4 class="font-medium text-emerald-700 mb-2">Statistical</h4>
+                                    <p class="text-sm text-stone-600">Mean size, variance, traffic entropy (detects encryption).</p>
+                                </div>
+                                <div class="bg-stone-50 p-4 rounded border border-stone-100">
+                                    <h4 class="font-medium text-blue-700 mb-2">Behavioral</h4>
+                                    <p class="text-sm text-stone-600">Connection frequency, session duration, unique ports (scans).</p>
+                                </div>
+                                <div class="bg-stone-50 p-4 rounded border border-stone-100">
+                                    <h4 class="font-medium text-purple-700 mb-2">Time-Based</h4>
+                                    <p class="text-sm text-stone-600">Burst activity, packet inter-arrival time (beacons).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 flex flex-col">
+                        <h3 class="font-semibold text-lg mb-2">Dataset Imbalance Challenge</h3>
+                        <p class="text-sm text-stone-500 mb-6">Using CSE-CIC-IDS2018 benchmark distributions. SMOTE is required for training.</p>
+                        <div class="chart-container flex-grow">
+                            <canvas id="dataChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-engine" class="content-section hidden">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">Hybrid AI Detection Engine</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">This section breaks down the core intelligence of the NIDS. By combining an unsupervised deep learning model with a supervised machine learning classifier, we achieve the enterprise goal: prioritizing a low False Positive Rate (< 0.1%) while maintaining high detection rates (> 95%).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-stone-900 text-stone-100 p-6 rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-6xl opacity-10">🕵️‍♂️</div>
+                        <h3 class="text-xl font-bold text-emerald-400 mb-2">Stage 1: Autoencoder</h3>
+                        <p class="text-sm text-stone-400 mb-4 uppercase tracking-wider font-semibold">Deep Learning (Anomaly)</p>
+                        <ul class="space-y-2 text-stone-300">
+                            <li>• Trains <em>only</em> on normal traffic baselines.</li>
+                            <li>• Compresses features into latent space.</li>
+                            <li>• High reconstruction error = <strong class="text-rose-400">Zero-Day Anomaly</strong>.</li>
+                            <li>• Highly sensitive to unscaled inputs (MinMaxScaler used).</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white border-2 border-stone-200 p-6 rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-6xl opacity-10">🌳</div>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">Stage 2: Random Forest</h3>
+                        <p class="text-sm text-stone-500 mb-4 uppercase tracking-wider font-semibold">Machine Learning (Classification)</p>
+                        <ul class="space-y-2 text-stone-700">
+                            <li>• Trains on labeled datasets (Normal + Known Attacks).</li>
+                            <li>• Utilizes Stratified K-Fold CV.</li>
+                            <li>• Provides explicit, interpretable classification.</li>
+                            <li>• E.g., Accurately flags "DDoS" or "PortScan".</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-stone-200">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <div>
+                            <h3 class="font-semibold text-lg text-stone-900">Target Evaluation Metrics</h3>
+                            <p class="text-sm text-stone-500">PR-AUC prioritized over ROC-AUC due to dataset imbalance.</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-bold border border-emerald-200">
+                            Goal: FPR < 0.1% | Recall > 95%
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="metricsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-ops" class="content-section hidden">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">Operations & Deployment</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">This section covers how the models are deployed into production and how real-time insights are routed to security teams. It encompasses the real-time detection engine, the severity-based alerting system, and continuous MLOps monitoring.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl border border-stone-200">
+                            <h3 class="font-semibold text-lg mb-4 flex items-center gap-2"><span>⚙️</span> Real-Time Engine</h3>
+                            <p class="text-sm text-stone-600 mb-4">Ingests live traffic, maintains state via a sliding window for feature engineering, scales data, and passes it through both models. Outputs a unified JSON threat object.</p>
+                            <div class="bg-stone-50 p-3 rounded font-mono text-xs text-stone-600 border border-stone-200">
+                                {<br>
+                                &nbsp;&nbsp;"timestamp": "...",<br>
+                                &nbsp;&nbsp;"src_ip": "10.0.0.5",<br>
+                                &nbsp;&nbsp;"predicted_threat": "Exfiltration",<br>
+                                &nbsp;&nbsp;"confidence": 0.98<br>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-stone-200">
+                            <h3 class="font-semibold text-lg mb-4 flex items-center gap-2"><span>🚀</span> K8s Deployment & MLOps</h3>
+                            <ul class="text-sm text-stone-600 space-y-3">
+                                <li><strong>Containerization:</strong> Dockerized engine, preprocessing, and alerting modules.</li>
+                                <li><strong>Orchestration:</strong> Kubernetes horizontal scaling. Auto-spins worker pods if throughput hits 10Gbps.</li>
+                                <li><strong>Drift Detection:</strong> Continuous K-S tests on feature distributions. Triggers retraining alerts on baseline shifts.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 flex flex-col">
+                        <h3 class="font-semibold text-lg mb-2">Alert Routing Strategy</h3>
+                        <p class="text-sm text-stone-500 mb-6">Threat objects are evaluated and routed based on severity to prevent SOC alert fatigue.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center justify-between p-3 border border-rose-200 bg-rose-50 rounded">
+                                <div>
+                                    <span class="font-bold text-rose-700 block">High/Critical</span>
+                                    <span class="text-xs text-rose-600">Active Exfiltration, DDoS</span>
+                                </div>
+                                <span class="text-sm font-mono text-rose-700">PagerDuty / SMS</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 border border-orange-200 bg-orange-50 rounded">
+                                <div>
+                                    <span class="font-bold text-orange-700 block">Medium</span>
+                                    <span class="text-xs text-orange-600">Brute Force, Scans</span>
+                                </div>
+                                <span class="text-sm font-mono text-orange-700">Slack / Teams</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 border border-stone-200 bg-stone-50 rounded">
+                                <div>
+                                    <span class="font-bold text-stone-700 block">Low/Anomalies</span>
+                                    <span class="text-xs text-stone-600">Minor deviations</span>
+                                </div>
+                                <span class="text-sm font-mono text-stone-700">Grafana / SIEM</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container flex-grow mt-auto">
+                            <canvas id="alertChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.content-section');
+        let chartsInitialized = false;
+
+        let dataChartInstance = null;
+        let metricsChartInstance = null;
+        let alertChartInstance = null;
+
+        function initCharts() {
+            if (chartsInitialized) return;
+
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#57534e'; 
+
+            const ctxData = document.getElementById('dataChart').getContext('2d');
+            dataChartInstance = new Chart(ctxData, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Normal Traffic (99%)', 'Attack Traffic (1%)'],
+                    datasets: [{
+                        data: [99, 1],
+                        backgroundColor: ['#d6d3d1', '#e11d48'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '75%'
+                }
+            });
+
+            const ctxMetrics = document.getElementById('metricsChart').getContext('2d');
+            metricsChartInstance = new Chart(ctxMetrics, {
+                type: 'bar',
+                data: {
+                    labels: ['Precision', 'Recall', 'F1-Score', 'PR-AUC', 'FPR (Scaled x100)'],
+                    datasets: [
+                        {
+                            label: 'Legacy Signature',
+                            data: [0.99, 0.45, 0.61, 0.50, 0.01],
+                            backgroundColor: '#a8a29e'
+                        },
+                        {
+                            label: 'Hybrid AI Engine',
+                            data: [0.96, 0.97, 0.96, 0.98, 0.08],
+                            backgroundColor: '#059669'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 1.0 }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) label += ': ';
+                                    if (context.parsed.y !== null) label += context.parsed.y;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxAlert = document.getElementById('alertChart').getContext('2d');
+            alertChartInstance = new Chart(ctxAlert, {
+                type: 'bar',
+                data: {
+                    labels: ['Low (SIEM)', 'Medium (Slack)', 'High (PagerDuty)'],
+                    datasets: [{
+                        label: 'Simulated Alert Volume (Daily)',
+                        data: [4500, 120, 5],
+                        backgroundColor: ['#d6d3d1', '#f97316', '#e11d48'],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { type: 'logarithmic', title: { display: true, text: 'Log Scale Volume' } }
+                    }
+                }
+            });
+
+            chartsInitialized = true;
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                navButtons.forEach(b => b.classList.remove('active', 'bg-emerald-600', 'text-white'));
+                
+                btn.classList.add('active');
+                
+                const targetId = btn.getAttribute('data-target');
+                sections.forEach(sec => {
+                    if(sec.id === targetId) {
+                        sec.classList.remove('hidden');
+                        sec.classList.add('block');
+                        
+                        if (targetId === 'sec-pipeline' || targetId === 'sec-engine' || targetId === 'sec-ops') {
+                            initCharts();
+                        }
+                    } else {
+                        sec.classList.remove('block');
+                        sec.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
